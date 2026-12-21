@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collage maker — a Claude skill by niko_builds</title>
+<meta name="description" content="A free Claude skill: tell it the story and it builds a collage from the niko_builds sticker library, with layers ready to animate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Martian+Mono:wdth,wght@112,300&family=Geist:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--ink:#ecebe7;--mid:#8d8c88;--line:#1c1c1b;--ac:#ff5a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Geist,"Helvetica Neue",sans-serif;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit;text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top,0px)) max(6vw,20px) 80px}
+.M{font:300 10.5px "Martian Mono",ui-monospace,monospace;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.X{font-family:Archivo,"Arial Black",sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.95;margin:0}
+.S{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;color:#9b9a95;font-stretch:100%}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(60px,10vw,130px)}
+.logo{font-size:18px}.logo b{color:var(--ac)}
+h1{font-size:clamp(46px,9vw,128px);text-shadow:0 0 18px rgba(255,255,255,.14),0 0 60px rgba(255,255,255,.07)}
+h1 .S{font-size:1.08em}
+.lead{max-width:34em;color:var(--mid);font-size:clamp(17px,1.5vw,21px);margin:28px 0 36px}.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border:1px solid #3a3a38;font:400 10.5px "Martian Mono",monospace;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.f:hover{background:var(--ac);border-color:var(--ac)}
+.btn:focus-visible{outline:1px solid var(--ac);outline-offset:4px}
+.pv{margin-top:clamp(50px,7vw,90px);border:1px solid #242423;background:#0a0a0a}
+.pv img{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(50px,7vw,90px)}
+.grid>div{border-top:1px solid #2a2a29;padding-top:22px}
+.grid h2{font-size:clamp(20px,2vw,28px);margin:12px 0 14px}
+ol,ul{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:30px minmax(0,1fr);padding:7px 0;color:var(--mid);font-size:15px}
+ol{counter-reset:i}ol li{counter-increment:i}ol li::before{content:"0" counter(i);font:300 10.5px "Martian Mono",monospace;color:var(--ac);padding-top:4px}
+ul li::before{content:"_";color:var(--ac);font-family:"Martian Mono",monospace}
+li b{color:var(--ink);font-weight:500}
+code{font:300 13px "Martian Mono",monospace;color:var(--ink);background:#111;padding:2px 6px;overflow-wrap:anywhere}
+q{display:block;margin-top:10px;font-family:"Bodoni Moda",serif;font-style:italic;font-size:19px;color:var(--ink);line-height:1.35}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(60px,8vw,110px);padding-top:22px;border-top:1px solid var(--line)}
+footer a:hover{color:var(--ac)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="w">
+ <nav><a class="logo X" href="https://github.com/nackythearchi-collab/Collagemaker">niko<b>_</b>builds</a><span class="M">Claude skill // v1.0</span></nav>
+
+ <p class="M">[ Blueprint // collage maker ]</p>
+ <h1 class="X" style="margin-top:16px">Tell the story. <span class="S">Get the collage.</span></h1>
+ <p class="lead">A free Claude skill. It picks stickers from the <b>niko_builds collage library</b>, lays them out with paper shadows and tilt, and hands back the finished frame <b>plus one layer per sticker</b>, ready to animate.</p>
+ <div class="cta">
+  <a class="btn f" href="collage-maker.zip" download>Download collage-maker.zip ↓</a>
+  <a class="btn" href="https://github.com/nackythearchi-collab/Collagemaker">View on GitHub →</a>
+ </div>
+
+ <div class="pv"><img src="preview.webp" alt="Three example collages: a Greek summer collage titled Summer Cut, an Old Hollywood collage titled Premiere, and a sea and sky sticker pile" width="1200" height="709"></div>
+
+ <div class="grid">
+  <div><p class="M">01 // Install</p><h2 class="X">Claude <span class="S">app</span></h2>
+   <ol><li>Download the zip. Don't unzip it.</li><li>In Claude: <b>Plugins → Add → Upload plugin</b>.</li><li>Choose the zip.</li></ol>
+   <p class="M" style="margin-top:18px">Claude Code: unzip into <code>~/.claude/skills/</code></p></div>
+  <div><p class="M">02 // Ask</p><h2 class="X">In plain <span class="S">words</span></h2>
+   <q>Make a Greek summer collage for a Reel, titled SUMMER CUT.</q>
+   <q>Old Hollywood on black, frame layout, keep the middle clear.</q></div>
+  <div><p class="M">03 // Get</p><h2 class="X">Frame + <span class="S">layers</span></h2>
+   <ul><li><span><b>collage.png</b>: the finished frame</span></li><li><span><b>layers/</b>: one transparent PNG per sticker, in order</span></li><li><span><b>layout.json</b>: position, scale, rotation</span></li></ul></div>
+ </div>
+
+ <footer class="M"><span>Stickers: CC0 · free for anything</span><a href="https://github.com/nackythearchi-collab/Library">Collage library on GitHub →</a></footer>
+</div>
+</body>
+</html>
